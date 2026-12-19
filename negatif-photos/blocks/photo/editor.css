@@ -1,0 +1,327 @@
+/*
+ * The Photo block in the editor. It carries its own colours, so it looks the same on any theme
+ * and on WordPress's own white canvas.
+ */
+
+.wp-block-negatif-photos-photo {
+	--negatif-photos-film-base: #191917;
+	--negatif-photos-frame-empty: #222;
+	--negatif-photos-frame-drop: #2e2e2b;
+	--negatif-photos-progress-track: #3a3a35;
+	--negatif-photos-ink: #ecece8;
+	--negatif-photos-muted: #b3b3ab;
+	--negatif-photos-rebate: #a6a69d;
+	--negatif-photos-accent: #a63d2f;
+	--negatif-photos-display:
+		futura, 'Century Gothic', jost, 'Avenir Next', sans-serif;
+	--negatif-photos-body: 'Helvetica Neue', helvetica, arial, sans-serif;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+/* The film loader: a strip cut from the roll. Its sprocket holes are cut out of the background, so the canvas shows through them. */
+
+.negatif-photos-loader {
+	position: relative;
+	padding: 36px 0 26px;
+	color: var( --negatif-photos-ink );
+	font-family: var( --negatif-photos-body );
+	font-weight: 300;
+	background:
+		linear-gradient(
+				var( --negatif-photos-film-base ),
+				var( --negatif-photos-film-base )
+			)
+			0 0 / 100% 7px no-repeat,
+		repeating-linear-gradient(
+				90deg,
+				var( --negatif-photos-film-base ) 0 14px,
+				transparent 14px 24px,
+				var( --negatif-photos-film-base ) 24px 38px
+			)
+			0 7px / 100% 7px no-repeat,
+		linear-gradient(
+				var( --negatif-photos-film-base ),
+				var( --negatif-photos-film-base )
+			)
+			0 14px / 100% calc( 100% - 28px ) no-repeat,
+		repeating-linear-gradient(
+				90deg,
+				var( --negatif-photos-film-base ) 0 14px,
+				transparent 14px 24px,
+				var( --negatif-photos-film-base ) 24px 38px
+			)
+			0 calc( 100% - 7px ) / 100% 7px no-repeat,
+		linear-gradient(
+				var( --negatif-photos-film-base ),
+				var( --negatif-photos-film-base )
+			)
+			0 100% / 100% 7px no-repeat;
+}
+
+.negatif-photos-loader-row {
+	display: grid;
+	grid-template-columns: 1fr 2.2fr 1fr;
+	gap: 10px;
+	align-items: stretch;
+}
+
+.negatif-photos-loader-neighbour {
+	position: relative;
+	background: var( --negatif-photos-frame-empty );
+}
+
+.negatif-photos-loader-neighbour img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: invert( 1 ) contrast( 0.9 );
+	opacity: 0.75;
+}
+
+/* Each picture is anchored at the edge nearest the frame, so the two sides read as the strip's neighbouring frames. */
+.negatif-photos-loader-neighbour.is-before img {
+	object-position: right;
+}
+
+.negatif-photos-loader-neighbour.is-after img {
+	object-position: left;
+}
+
+.negatif-photos-loader-number {
+	position: absolute;
+	top: -16px;
+	right: 2px;
+	font-family: var( --negatif-photos-body );
+	font-size: 11px;
+	font-weight: 400;
+	letter-spacing: 0.12em;
+	color: var( --negatif-photos-rebate );
+	font-variant-numeric: tabular-nums;
+}
+
+.negatif-photos-loader-frame {
+	position: relative;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+
+	/* A grid item with an aspect ratio is not stretched across its track by every engine, Safari's included, so it fills it itself. */
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	padding: 22px;
+	text-align: center;
+	background: var( --negatif-photos-frame-empty );
+	transition: background 0.15s;
+}
+
+.negatif-photos-loader.is-over .negatif-photos-loader-frame {
+	background: var( --negatif-photos-frame-drop );
+}
+
+.negatif-photos-loader-title {
+	margin: 0 0 12px;
+	font-family: var( --negatif-photos-display );
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: 0.34em;
+	text-transform: uppercase;
+}
+
+.negatif-photos-loader-help {
+	max-width: 36ch;
+	margin: 0 auto 24px;
+	font-size: 14px;
+	line-height: 1.75;
+	color: var( --negatif-photos-muted );
+}
+
+.negatif-photos-loader-error {
+	max-width: 42ch;
+	margin: 0 auto 20px;
+	padding: 4px 0 4px 14px;
+	border-left: 2px solid var( --negatif-photos-accent );
+	font-size: 14px;
+	line-height: 1.7;
+	text-align: left;
+}
+
+.negatif-photos-loader-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+}
+
+.negatif-photos-loader-button {
+	display: inline-flex;
+	align-items: center;
+	height: 44px;
+	padding: 0 20px;
+	border: 1px solid var( --negatif-photos-ink );
+	border-radius: 0;
+	background: none;
+	color: var( --negatif-photos-ink );
+	font-family: var( --negatif-photos-body );
+	font-size: 12px;
+	font-weight: 400;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.negatif-photos-loader-button:hover {
+	border-color: var( --negatif-photos-accent );
+}
+
+.negatif-photos-loader-button:focus-visible {
+	outline: 1px solid var( --negatif-photos-accent );
+	outline-offset: 4px;
+}
+
+.negatif-photos-loader-button.is-solid {
+	background: var( --negatif-photos-ink );
+	color: var( --negatif-photos-film-base );
+}
+
+.negatif-photos-loader-progress {
+	width: min( 380px, 100% );
+	text-align: left;
+}
+
+.negatif-photos-loader-stage,
+.negatif-photos-loader-file {
+	margin: 0;
+}
+
+.negatif-photos-loader-stage {
+	font-size: 12px;
+	font-weight: 400;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.negatif-photos-loader-file {
+	margin-top: 6px;
+	overflow: hidden;
+	font-size: 13px;
+	letter-spacing: 0.04em;
+	color: var( --negatif-photos-muted );
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.negatif-photos-loader-track {
+	position: relative;
+	height: 2px;
+	margin-top: 14px;
+	overflow: hidden;
+	background: var( --negatif-photos-progress-track );
+}
+
+.negatif-photos-loader-track i {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 30%;
+	background: var( --negatif-photos-ink );
+	animation: negatif-photos-upload 1.2s ease-in-out infinite;
+}
+
+@keyframes negatif-photos-upload {
+	0% {
+		transform: translateX( -100% );
+	}
+
+	100% {
+		transform: translateX( 340% );
+	}
+}
+
+.negatif-photos-loader-rebate {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 12px 18px 0;
+	overflow: hidden;
+	font-family: var( --negatif-photos-body );
+	font-size: 11px;
+	font-weight: 400;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var( --negatif-photos-rebate );
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+/* The print and its sleeve line. The sleeve takes the editor's own text colour. */
+
+.negatif-photos-print {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.negatif-photos-print.is-developing {
+	animation: negatif-photos-develop 1.5s cubic-bezier( 0.3, 0.6, 0.3, 1 ) both;
+}
+
+@keyframes negatif-photos-develop {
+	0% {
+		opacity: 0;
+		filter: brightness( 2.2 ) contrast( 0.06 );
+	}
+
+	18% {
+		opacity: 1;
+		filter: brightness( 1.9 ) contrast( 0.1 );
+	}
+
+	100% {
+		opacity: 1;
+		filter: none;
+	}
+}
+
+.negatif-photos-sleeve {
+	margin: 14px 0 0;
+	font-family: var( --negatif-photos-body );
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.9;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.72;
+}
+
+.negatif-photos-sleeve b {
+	font-weight: 500;
+}
+
+.negatif-photos-sleeve-missing {
+	font-style: italic;
+	letter-spacing: 0.02em;
+	text-transform: none;
+	opacity: 0.6;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.negatif-photos-print.is-developing,
+	.negatif-photos-loader-track i {
+		animation: none;
+	}
+
+	.negatif-photos-loader-track i {
+		width: 100%;
+		opacity: 0.5;
+	}
+
+	.negatif-photos-loader-frame {
+		transition: none;
+	}
+}

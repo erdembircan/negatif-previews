@@ -1,0 +1,235 @@
+{
+	"series": [
+		{
+			"name": "Begnas Morning",
+			"photos": [
+				{
+					"file": "begnas-still-water.jpg",
+					"title": "Still Water",
+					"description": "A mirror-calm lake reflecting soft clouds, with misty ridges fading into the distance and thin poles standing in the shallows.",
+					"place": "Pokhara, Nepal",
+					"published": 181,
+					"source": "https://wordpress.org/photos/photo/7506a294ac/",
+					"author": "appealdahal"
+				},
+				{
+					"file": "begnas-the-watcher.jpg",
+					"title": "The Watcher",
+					"description": "A golden dog sits on the lakeshore, looking out over still water toward layered blue hills.",
+					"place": "Pokhara, Nepal",
+					"published": 180,
+					"source": "https://wordpress.org/photos/photo/3406a2910a/",
+					"author": "appealdahal"
+				},
+				{
+					"file": "begnas-two-flags.jpg",
+					"title": "Two Flags",
+					"description": "Two crossed Nepali flags on the bow of a boat, with calm water, forested hills and low cloud beyond.",
+					"place": "Pokhara, Nepal",
+					"published": 179,
+					"source": "https://wordpress.org/photos/photo/1186a29142/",
+					"author": "appealdahal"
+				},
+				{
+					"file": "begnas-ferry-bow.jpg",
+					"title": "Ferry Bow",
+					"description": "The bow of a passenger ferry with blue plastic seats, orange life rings and two Nepali flags, facing misty hills across the lake.",
+					"place": "Pokhara, Nepal",
+					"published": 178,
+					"source": "https://wordpress.org/photos/photo/3276a29496/",
+					"author": "appealdahal"
+				},
+				{
+					"file": "begnas-pushing-off.jpg",
+					"title": "Pushing Off",
+					"description": "The view from inside a blue wooden rowboat moving across a misty lake toward forested hills.",
+					"place": "Pokhara, Nepal",
+					"published": 177,
+					"source": "https://wordpress.org/photos/photo/4856a29158/",
+					"author": "appealdahal"
+				},
+				{
+					"file": "begnas-moored.jpg",
+					"title": "Moored",
+					"description": "A row of numbered blue rowboats moored side by side on a muddy shore, with cloud-draped hills behind.",
+					"place": "Pokhara, Nepal",
+					"published": 176,
+					"source": "https://wordpress.org/photos/photo/2466a294a0/",
+					"author": "appealdahal"
+				},
+				{
+					"file": "begnas-number-55.jpg",
+					"title": "Number 55",
+					"description": "A wooden oar marked 55 in blue leans against a wire-caged sapling in a small lakeside garden.",
+					"place": "Pokhara, Nepal",
+					"published": 175,
+					"source": "https://wordpress.org/photos/photo/5556a294e6/",
+					"author": "appealdahal"
+				},
+				{
+					"file": "begnas-the-fleet.jpg",
+					"title": "The Fleet",
+					"description": "Dozens of numbered blue rowboats packed tightly along the shore, with one boatman rowing out under misty hills.",
+					"place": "Pokhara, Nepal",
+					"published": 174,
+					"source": "https://wordpress.org/photos/photo/2636a294ce/",
+					"author": "appealdahal"
+				}
+			]
+		},
+		{
+			"name": "Edge of Town",
+			"photos": [
+				{
+					"file": "edge-steps.jpg",
+					"title": "Steps",
+					"description": "Concrete steps climb between a wall of rough dark stone and a white railing edged with greenery.",
+					"place": "",
+					"published": 200,
+					"source": "https://wordpress.org/photos/photo/19769a574c/",
+					"author": "渡邉厚夫(たいちょ渡邉)"
+				},
+				{
+					"file": "edge-blossom-road.jpg",
+					"title": "Blossom Road",
+					"description": "An empty road runs into the distance beside a guardrail and street lamps, with trees in pink and white blossom.",
+					"place": "",
+					"published": 199,
+					"source": "https://wordpress.org/photos/photo/61269e4d1b/",
+					"author": "渡邉厚夫(たいちょ渡邉)"
+				},
+				{
+					"file": "edge-shell.jpg",
+					"title": "Shell",
+					"description": "An outdoor amphitheatre under a tall curved concrete roof, its stage empty.",
+					"place": "",
+					"published": 198,
+					"source": "https://wordpress.org/photos/photo/69569ec0d8/",
+					"author": "渡邉厚夫(たいちょ渡邉)"
+				},
+				{
+					"file": "edge-breakwater.jpg",
+					"title": "Breakwater",
+					"description": "Triangular concrete blocks in the foreground, and a rocky breakwater running out into a calm sea.",
+					"place": "",
+					"published": 197,
+					"source": "https://wordpress.org/photos/photo/45469ec0dd/",
+					"author": "渡邉厚夫(たいちょ渡邉)"
+				},
+				{
+					"file": "edge-railing.jpg",
+					"title": "Railing",
+					"description": "A concrete path runs beside calm water, along a rusty railing.",
+					"place": "Inage, Chiba",
+					"published": 196,
+					"source": "https://wordpress.org/photos/photo/78369f6daf/",
+					"author": "渡邉厚夫(たいちょ渡邉)"
+				},
+				{
+					"file": "edge-after-dark.jpg",
+					"title": "After Dark",
+					"description": "An empty playground at night beside lit apartment towers, with trees and a row of bollards along the path.",
+					"place": "",
+					"published": 195,
+					"source": "https://wordpress.org/photos/photo/6686a0ac90/",
+					"author": "渡邉厚夫(たいちょ渡邉)"
+				},
+				{
+					"file": "edge-disused-line.jpg",
+					"title": "Disused Line",
+					"description": "Abandoned railway tracks running through tall grass and fields under a cloudy sky.",
+					"place": "Isumi, Chiba",
+					"published": 9,
+					"source": "https://wordpress.org/photos/photo/9556b116fb/",
+					"author": "渡邉厚夫(たいちょ渡邉)"
+				},
+				{
+					"file": "edge-school-lane.jpg",
+					"title": "School Lane",
+					"description": "A quiet side street beside a school at sunrise, with power lines overhead.",
+					"place": "",
+					"published": 4,
+					"source": "https://wordpress.org/photos/photo/5056b116f0/",
+					"author": "渡邉厚夫(たいちょ渡邉)"
+				}
+			]
+		},
+		{
+			"name": "Salt Air",
+			"photos": [
+				{
+					"file": "salt-headland.jpg",
+					"title": "Headland",
+					"description": "Jagged golden-brown rocks rise from a blue sea beside a wooded headland, under layers of white cloud.",
+					"place": "",
+					"published": 2300,
+					"source": "https://wordpress.org/photos/photo/7246b227f8/",
+					"author": "CHiSA muroki"
+				},
+				{
+					"file": "salt-cliff.jpg",
+					"title": "Cliff",
+					"description": "A steep rocky cliff above a blue sea, with white waves breaking around smaller rocks below.",
+					"place": "",
+					"published": 2299,
+					"source": "https://wordpress.org/photos/photo/606b227faf/",
+					"author": "CHiSA muroki"
+				},
+				{
+					"file": "salt-tide-pools.jpg",
+					"title": "Tide Pools",
+					"description": "Pinkish-brown rocks around clear green tide pools and blue seawater.",
+					"place": "",
+					"published": 2298,
+					"source": "https://wordpress.org/photos/photo/886b22800b/",
+					"author": "CHiSA muroki"
+				},
+				{
+					"file": "salt-breaker.jpg",
+					"title": "Breaker",
+					"description": "A blue-green wave breaks on a sandy beach and spreads white foam across the wet sand.",
+					"place": "",
+					"published": 2297,
+					"source": "https://wordpress.org/photos/photo/3296b22aad/",
+					"author": "CHiSA muroki"
+				},
+				{
+					"file": "salt-rainbow.jpg",
+					"title": "Rainbow",
+					"description": "A rainbow touches the rocky coast beneath towering white clouds over a dark blue sea.",
+					"place": "",
+					"published": 2296,
+					"source": "https://wordpress.org/photos/photo/5286b22b5f/",
+					"author": "CHiSA muroki"
+				},
+				{
+					"file": "salt-two-rows.jpg",
+					"title": "Two Rows",
+					"description": "Two parallel rows of dark rocks run out into a sunlit blue sea.",
+					"place": "",
+					"published": 2295,
+					"source": "https://wordpress.org/photos/photo/3956b155ef/",
+					"author": "CHiSA muroki"
+				},
+				{
+					"file": "salt-enoshima-fuji.jpg",
+					"title": "Enoshima, Fuji",
+					"description": "Enoshima Island and Mount Fuji in silhouette against a sunset over the sea.",
+					"place": "Shichirigahama, Japan",
+					"published": 2294,
+					"source": "https://wordpress.org/photos/photo/6346b1586b/",
+					"author": "CHiSA muroki"
+				},
+				{
+					"file": "salt-arch.jpg",
+					"title": "Arch",
+					"description": "A natural rock arch frames the blue sea, waves breaking on rocks and a distant coastline.",
+					"place": "",
+					"published": 2293,
+					"source": "https://wordpress.org/photos/photo/3036b1e9b2/",
+					"author": "CHiSA muroki"
+				}
+			]
+		}
+	]
+}

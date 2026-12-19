@@ -1,0 +1,61 @@
+/*
+ * The photo's sidebar panels and the pre-publish checklist. WordPress's own look: these only lay
+ * out what the editor's components don't.
+ */
+
+.negatif-photos-file dl {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 4px 12px;
+	margin: 0 0 16px;
+}
+
+.negatif-photos-file dt {
+	color: #757575;
+}
+
+.negatif-photos-file dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.negatif-photos-file-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.negatif-photos-checks {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.negatif-photos-checks li {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	line-height: 1.45;
+}
+
+.negatif-photos-checks .dashicon {
+	flex: none;
+}
+
+.negatif-photos-checks .is-met .dashicon {
+	color: #4ab866;
+}
+
+.negatif-photos-checks .is-missing .dashicon {
+	color: #757575;
+}
+
+.negatif-photos-checks .components-button.negatif-photos-checks-info {
+	flex: none;
+}
+
+.negatif-photos-series-panel .components-button.negatif-photos-add-series {
+	margin-top: 12px;
+}

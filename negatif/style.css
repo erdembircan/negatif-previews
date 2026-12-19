@@ -1,0 +1,859 @@
+/*
+Theme Name: Negatif
+Author: Erdem Bircan
+Description: A dark block theme for black-and-white photography, laid out like a darkroom: prints on a dark ground, tracked capitals, a china-red grease pencil, and each series filed as the contact sheet of a colour roll.
+Version: 1.0.0
+Requires at least: 7.1
+Tested up to: 7.2
+Requires PHP: 8.3
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: negatif
+Tags: full-site-editing
+
+Negatif WordPress Theme, Copyright 2026 Erdem Bircan
+Negatif is distributed under the terms of the GNU GPL.
+*/
+
+/*
+ * Negatif paints the front end here. theme.json holds the presets and the layout.
+ * The editor keeps WordPress's own canvas, so none of this is loaded there.
+ */
+
+/* The type of the contact sheets' sleeve and film edge, and the pen the sleeve is filled in with. They are used only inside the sheets' SVG. */
+@font-face {
+	font-family: 'Covered By Your Grace';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url( assets/fonts/covered-by-your-grace/covered-by-your-grace-latin-ext-400-normal.woff2 )
+		format( 'woff2' );
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+		U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+		U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: 'Covered By Your Grace';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url( assets/fonts/covered-by-your-grace/covered-by-your-grace-latin-400-normal.woff2 )
+		format( 'woff2' );
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+		U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+		U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Barlow Condensed';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url( assets/fonts/barlow-condensed/barlow-condensed-latin-ext-700-normal.woff2 )
+		format( 'woff2' );
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+		U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+		U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: 'Barlow Condensed';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url( assets/fonts/barlow-condensed/barlow-condensed-latin-700-normal.woff2 )
+		format( 'woff2' );
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+		U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+		U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+	--negatif-gutter: 40px;
+	--negatif-develop-easing: cubic-bezier( 0.3, 0.6, 0.3, 1 );
+}
+
+@media ( max-width: 720px ) {
+	:root {
+		--negatif-gutter: 20px;
+	}
+}
+
+body {
+	margin: 0;
+	background: var( --wp--preset--color--surface );
+	color: var( --wp--preset--color--text );
+	font-family: var( --wp--preset--font-family--body );
+	font-size: var( --wp--preset--font-size--sleeve );
+	font-weight: 300;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* The grain of the paper, over everything, never in the way. */
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 99998;
+	pointer-events: none;
+	opacity: 0.055;
+	background-image: url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E" );
+}
+
+::selection {
+	background: var( --wp--preset--color--accent );
+	color: #fff;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+:where(
+	a,
+	button,
+	input,
+	select,
+	textarea,
+	summary,
+	[tabindex]
+):focus-visible {
+	outline: 1px solid var( --wp--preset--color--accent );
+	outline-offset: 4px;
+}
+
+/* Links inside written content are underlined, so they never depend on colour alone. */
+:where( .wp-block-post-content ) a {
+	text-decoration: underline;
+	text-decoration-color: var( --wp--preset--color--text-muted );
+	text-underline-offset: 3px;
+}
+
+:where( .wp-block-post-content ) a:hover {
+	text-decoration-color: var( --wp--preset--color--accent );
+}
+
+.wp-site-blocks > main {
+	padding-top: 42px;
+	padding-bottom: 80px;
+}
+
+.wp-block-post-title {
+	margin: 0 0 14px;
+	font-family: var( --wp--preset--font-family--display );
+	font-size: var( --wp--preset--font-size--title-plate );
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+/* Header */
+
+.negatif-header {
+	align-items: baseline;
+	gap: 24px;
+	padding: 28px var( --negatif-gutter ) 0;
+}
+
+.negatif-wordmark {
+	margin: 0;
+	font-family: var( --wp--preset--font-family--display );
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: 0.34em;
+	text-transform: uppercase;
+}
+
+.negatif-nav {
+	font-family: var( --wp--preset--font-family--body );
+	font-size: var( --wp--preset--font-size--utility );
+	font-weight: 400;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.negatif-nav ul {
+	display: flex;
+	gap: 32px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.negatif-nav a {
+	padding-bottom: 3px;
+	border-bottom: 1px solid transparent;
+	color: var( --wp--preset--color--text-muted );
+}
+
+.negatif-nav a:where( :hover, [aria-current='page'] ),
+.negatif-nav :where( .current-menu-item ) > a {
+	color: var( --wp--preset--color--text );
+}
+
+.negatif-nav a:where( [aria-current='page'] ),
+.negatif-nav :where( .current-menu-item ) > a {
+	border-bottom-color: var( --wp--preset--color--accent );
+}
+
+@media ( max-width: 720px ) {
+	.negatif-header {
+		padding-top: 22px;
+	}
+
+	.negatif-wordmark {
+		font-size: 13px;
+		letter-spacing: 0.28em;
+	}
+
+	.negatif-nav ul {
+		gap: 20px;
+	}
+}
+
+/* Single photo */
+
+.negatif-photo {
+	--negatif-print-height: 68vh;
+
+	container: negatif-photo / inline-size;
+	max-width: 1500px;
+	margin-inline: auto;
+	padding: 0 0 80px;
+}
+
+@supports ( height: 1svh ) {
+	.negatif-photo {
+		--negatif-print-height: 68svh;
+	}
+}
+
+.wp-site-blocks > main.negatif-photo {
+	padding-top: 0;
+}
+
+.negatif-photo-stage {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 42px;
+	padding: 0 var( --negatif-gutter );
+	touch-action: pan-y pinch-zoom;
+}
+
+.negatif-photo-print {
+	width: 100%;
+	margin: 0;
+}
+
+.negatif-photo-print img {
+	display: block;
+	width: auto;
+	max-width: min( 100%, 1100px );
+	height: auto;
+	max-height: var( --negatif-print-height );
+	margin-inline: auto;
+	box-shadow: 0 0 0 1px var( --wp--preset--color--hairline );
+	animation: negatif-develop 1.5s var( --negatif-develop-easing ) both;
+}
+
+@keyframes negatif-develop {
+	0% {
+		opacity: 0;
+		filter: brightness( 2.2 ) contrast( 0.06 );
+	}
+
+	18% {
+		opacity: 1;
+		filter: brightness( 1.9 ) contrast( 0.1 );
+	}
+
+	100% {
+		opacity: 1;
+		filter: none;
+	}
+}
+
+.negatif-photo-zone {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	z-index: 5;
+	width: 33%;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.negatif-photo-zone-previous {
+	left: 0;
+	cursor: w-resize;
+}
+
+.negatif-photo-zone-next {
+	right: 0;
+	width: 45%;
+	cursor: e-resize;
+}
+
+.negatif-photo-plate {
+	container: negatif-plate / inline-size;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 40px;
+	max-width: 1100px;
+	margin: 34px auto 0;
+	padding: 0 var( --negatif-gutter );
+}
+
+.negatif-photo-title {
+	margin: 0 0 14px;
+}
+
+.negatif-photo-sleeve,
+.negatif-photo-camera {
+	margin: 0;
+	font-size: var( --wp--preset--font-size--sleeve );
+	line-height: 2;
+	letter-spacing: 0.05em;
+}
+
+.negatif-photo-sleeve {
+	font-weight: 400;
+}
+
+.negatif-photo-camera {
+	color: var( --wp--preset--color--text-muted );
+}
+
+.negatif-photo-nav {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	font-size: var( --wp--preset--font-size--utility );
+	font-weight: 400;
+	line-height: 2.3;
+	letter-spacing: 0.1em;
+	text-align: right;
+	color: var( --wp--preset--color--text-muted );
+}
+
+.negatif-photo-step-row {
+	align-items: center;
+	gap: 4px;
+}
+
+.negatif-photo-counter {
+	margin: 0;
+	min-width: 72px;
+	color: var( --wp--preset--color--text );
+	letter-spacing: 0.25em;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+.negatif-photo-sleeve:empty,
+.negatif-photo-camera:empty,
+.negatif-photo-counter:empty {
+	display: none;
+}
+
+.negatif-photo-steps .wp-block-button {
+	width: 44px;
+}
+
+.negatif-photo-steps a {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var( --wp--preset--color--text );
+	font-family: var( --wp--preset--font-family--body );
+	font-size: 18px;
+	line-height: 1;
+}
+
+.negatif-photo-back a {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+}
+
+/* The room between the arrow and the words is a margin, because a flex link drops the space between them. It matches the space a mouse layout shows. */
+.negatif-photo-back a span {
+	margin-inline-end: 0.38em;
+}
+
+.negatif-photo-steps a:not( [href] ),
+.negatif-photo-back a:not( [href] ) {
+	display: none;
+}
+
+.negatif-photo-steps a:hover,
+.negatif-photo-back a:hover {
+	color: var( --wp--preset--color--accent );
+}
+
+.negatif-photo-hint {
+	display: none;
+	margin: 0;
+	font-size: var( --wp--preset--font-size--utility-small );
+	letter-spacing: 0.08em;
+	opacity: 0.8;
+}
+
+/* With a mouse, once the script is running: click zones over the print, the hint, and arrows only for the keyboard. */
+@media ( pointer: fine ) {
+	.negatif-photo.has-navigation .negatif-photo-hint {
+		display: block;
+	}
+
+	.negatif-photo.has-navigation .negatif-photo-steps:not( :focus-within ) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset( 50% );
+		white-space: nowrap;
+	}
+}
+
+@media ( pointer: coarse ) {
+	.negatif-photo-zone {
+		display: none;
+	}
+
+	.negatif-photo-back a:is( [href] ) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+}
+
+/*
+ * Tablets and up: the plate is exactly as wide as the print, so the details meet the photograph's edges.
+ * The print is as wide as the stage allows, up to 1100px, and as the height limit allows for its shape.
+ * The theme writes the shape into --negatif-print-ratio, the print's width divided by its height.
+ */
+@container negatif-photo ( width > 720px ) {
+	.negatif-photo[style*='--negatif-print-ratio'] .negatif-photo-plate {
+		width: min(
+			calc( 100cqw - 2 * var( --negatif-gutter ) ),
+			1100px,
+			calc( var( --negatif-print-height ) * var( --negatif-print-ratio ) )
+		);
+		padding-inline: 0;
+	}
+
+	/* Under 560px the details take the whole row, so the counter and the links go under them. */
+	.negatif-photo[style*='--negatif-print-ratio'] .negatif-photo-details {
+		flex: 1 1 calc( ( 560px - 100% ) * 1000 );
+	}
+
+	/* With the arrows out of sight the counter stands alone, so its text starts at the edge instead of the middle of its box. */
+	@container negatif-plate ( width < 560px ) {
+		@media ( pointer: fine ) {
+			.negatif-photo.has-navigation .negatif-photo-counter {
+				min-width: 0;
+				text-align: left;
+			}
+		}
+	}
+}
+
+/* A plate that narrow has its second column under the first, so that column starts at the left too. */
+@container negatif-plate ( width < 560px ) {
+	.negatif-photo-nav {
+		align-items: flex-start;
+		text-align: left;
+	}
+}
+
+/* Phones: the print runs edge to edge, the plate stacks, and the arrows sit beside the counter. */
+@container negatif-photo (max-width: 720px) {
+	.negatif-photo-stage {
+		margin-top: 26px;
+		padding: 0;
+	}
+
+	.negatif-photo-print img {
+		max-width: 100%;
+		max-height: 78svh;
+		box-shadow: none;
+	}
+
+	.negatif-photo-zone,
+	.negatif-photo.has-navigation .negatif-photo-hint {
+		display: none;
+	}
+
+	.negatif-photo-plate {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		gap: 18px;
+		margin-top: 22px;
+	}
+
+	.negatif-photo-title {
+		margin-bottom: 8px;
+		font-size: 17px;
+		letter-spacing: 0.16em;
+	}
+
+	.negatif-photo-sleeve,
+	.negatif-photo-camera {
+		font-size: 13px;
+		line-height: 1.85;
+	}
+
+	.negatif-photo-nav {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		padding-top: 6px;
+		border-top: 1px solid var( --wp--preset--color--hairline );
+		line-height: 1.6;
+		text-align: left;
+	}
+
+	.negatif-photo-step-row {
+		margin-left: -12px;
+	}
+
+	.negatif-photo.has-navigation .negatif-photo-steps:not( :focus-within ) {
+		position: static;
+		width: auto;
+		height: auto;
+		overflow: visible;
+		clip-path: none;
+		white-space: normal;
+	}
+}
+
+/* A phone on its side: the print fills the screen's height under a tighter header. */
+@media ( pointer: coarse ) and ( orientation: landscape ) and ( max-height: 520px ) {
+	.negatif-header {
+		padding-top: 14px;
+	}
+
+	.negatif-photo-stage {
+		margin-top: 14px;
+	}
+
+	.negatif-photo {
+		--negatif-print-height: calc( 100svh - 56px );
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.negatif-photo-print img {
+		animation: none;
+	}
+}
+
+.negatif-photo-lock {
+	box-sizing: border-box;
+	max-width: 1100px;
+	margin: 42px auto 0;
+	padding: 0 var( --negatif-gutter );
+}
+
+.negatif-photo-lock input[type='password'] {
+	min-height: 44px;
+	padding: 0 12px;
+	border: 1px solid var( --wp--preset--color--text-muted );
+	border-radius: 0;
+	background: none;
+	color: var( --wp--preset--color--text );
+	font: inherit;
+}
+
+.negatif-photo-lock input[type='submit'] {
+	min-height: 44px;
+	padding: 0 20px;
+	border: 1px solid var( --wp--preset--color--text );
+	border-radius: 0;
+	background: none;
+	color: var( --wp--preset--color--text );
+	font: inherit;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+/* Front page */
+
+/* The page keeps the gutter on both sides, and the grid below brings its own room at the bottom. */
+.wp-site-blocks > main.negatif-home {
+	padding: 0 var( --negatif-gutter );
+}
+
+.negatif-home-head {
+	margin: 64px 0 40px;
+}
+
+/* The split plate: light letters on the dark half of the plate, dark letters on the light half, flipping at the diagonal. The first background layer is clipped to the letters and the second fills the box. */
+.negatif-title-plate {
+	display: inline-block;
+	margin: 0;
+	padding: 18px 26px 18px 30px;
+	font-family: var( --wp--preset--font-family--display );
+	font-weight: 500;
+	font-size: clamp( 28px, 4.4vw, 54px );
+	letter-spacing: 0.26em;
+	line-height: 1.15;
+	text-transform: uppercase;
+	color: transparent;
+	background:
+		url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect width='100' height='100' fill='%23111110'/%3E%3Cpolygon points='0,68 46,50 100,26 100,100 0,100' fill='%23e9e9e4'/%3E%3C/svg%3E" )
+			0 0 / 100% 100% no-repeat,
+		url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect width='100' height='100' fill='%23d8d8d3'/%3E%3Cpolygon points='0,68 46,50 100,26 100,100 0,100' fill='%23111110'/%3E%3C/svg%3E" )
+			0 0 / 100% 100% no-repeat;
+	-webkit-background-clip: text, border-box;
+	background-clip: text, border-box;
+}
+
+@media ( forced-colors: active ) {
+	.negatif-title-plate {
+		color: CanvasText;
+		background: none;
+	}
+}
+
+.negatif-sheets-list {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 290px, 370px ) );
+	gap: 64px 52px;
+	justify-content: start;
+	margin: 48px 0 0;
+	padding: 0 0 80px;
+	list-style: none;
+}
+
+.negatif-sheet-link {
+	display: block;
+}
+
+.negatif-sheet-stack {
+	position: relative;
+}
+
+/* A contact sheet: 8 by 10 inches of paper. Everything on it is placed in percentages of a 1230 by 1538 sheet. */
+.negatif-sheet {
+	position: relative;
+	z-index: 1;
+	aspect-ratio: 1230 / 1538;
+	overflow: hidden;
+	container-type: inline-size;
+	background: #e7e4da;
+	transition:
+		filter 0.2s ease,
+		transform 0.2s ease;
+}
+
+/* The sheets of a long roll lie behind the first, a little crooked. */
+.negatif-sheet-back {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	transform: rotate( 1.8deg ) translate( 16px, 10px );
+	filter: brightness( 0.72 );
+}
+
+.negatif-sheet-link:is( :hover, :focus-visible ) .negatif-sheet-back {
+	transform: rotate( 2.6deg ) translate( 22px, 12px );
+}
+
+.negatif-sheet-link:is( :hover, :focus-visible ) .negatif-sheet-front {
+	transform: translateY( -3px );
+	filter: brightness( 1.07 );
+}
+
+/* While the loupe is over a card, it is the glass the visitor looks through, so the sheet holds still and the pointer hides. */
+.negatif-sheet-card.has-loupe,
+.negatif-sheet-card.has-loupe .negatif-sheet-link {
+	cursor: none;
+}
+
+.negatif-sheet-card.has-loupe .negatif-sheet-front {
+	transform: none;
+	filter: none;
+}
+
+.negatif-sheet-strip,
+.negatif-sheet-frame {
+	position: absolute;
+}
+
+/* The film's grain, over everything on the sheet. */
+.negatif-sheet::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	mix-blend-mode: overlay;
+	opacity: 0.42;
+	background-image: url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3C/svg%3E" );
+	background-size: 256px 256px;
+}
+
+.negatif-sheet-row {
+	position: absolute;
+	inset: 0;
+}
+
+/* The film base is the SVG path in each row, which has the sprocket holes cut out of it; the strip is only the box the loupe reads. The paper and the sleeve are one SVG under the rows, and what is printed on the film is another over them. */
+.negatif-sheet-print,
+.negatif-sheet-edge,
+.negatif-sheet-film {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.negatif-sheet-frame {
+	overflow: hidden;
+	background: #1c100b;
+}
+
+.negatif-sheet-image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: saturate( 1.14 ) contrast( 1.07 )
+		brightness( var( --negatif-exposure, 1 ) ) sepia( 0.1 )
+		hue-rotate( -4deg );
+}
+
+.negatif-sheet-marks {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.negatif-sheet-title {
+	margin: 20px 0 8px;
+	font-family: var( --wp--preset--font-family--display );
+	font-size: 19px;
+	font-weight: 500;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var( --wp--preset--color--text );
+}
+
+.negatif-sheet-meta {
+	margin: 0;
+	font-family: var( --wp--preset--font-family--body );
+	font-size: var( --wp--preset--font-size--utility );
+	font-weight: 400;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var( --wp--preset--color--text-muted );
+}
+
+/* The red amendment on the sheet is a drawing. In words the accent colour is too weak on the dark ground, so the words stay light and the accent underlines them. */
+.negatif-sheet-updated {
+	white-space: nowrap;
+	color: var( --wp--preset--color--text );
+	text-decoration: underline;
+	text-decoration-color: var( --wp--preset--color--accent );
+	text-underline-offset: 3px;
+}
+
+.negatif-sheet-open {
+	display: block;
+	width: fit-content;
+	margin-top: 8px;
+	border-bottom: 1px solid var( --wp--preset--color--accent );
+	font-size: var( --wp--preset--font-size--utility );
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var( --wp--preset--color--text );
+	opacity: 0;
+	transition: opacity 0.15s ease;
+}
+
+.negatif-sheet-link:is( :hover, :focus-visible ) .negatif-sheet-open {
+	opacity: 1;
+}
+
+/* The glass that follows the pointer over a sheet. The loupe script draws into it. */
+#negatif-loupe {
+	display: none;
+	position: fixed;
+	z-index: 30;
+	width: 90px;
+	height: 90px;
+	border-radius: 50%;
+	pointer-events: none;
+	box-shadow:
+		0 6px 30px rgba( 0, 0, 0, 0.6 ),
+		0 0 0 1px rgba( 0, 0, 0, 0.8 );
+}
+
+/* A touch screen has no pointer to follow, and no hover to show the hint, so the hint is always there. */
+@media ( pointer: coarse ) {
+	#negatif-loupe {
+		display: none !important;
+	}
+
+	.negatif-sheet-open {
+		opacity: 1;
+	}
+}
+
+@media ( max-width: 720px ) {
+	.negatif-home-head {
+		margin: 44px 0 30px;
+	}
+
+	.negatif-sheets-list {
+		grid-template-columns: 1fr;
+		padding-bottom: 60px;
+	}
+
+	.negatif-sheet-open {
+		opacity: 1;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.negatif-sheet,
+	.negatif-sheet-open {
+		transition: none;
+	}
+
+	.negatif-sheet-link:is( :hover, :focus-visible ) .negatif-sheet-front {
+		transform: none;
+	}
+
+	.negatif-sheet-link:is( :hover, :focus-visible ) .negatif-sheet-back {
+		transform: rotate( 1.8deg ) translate( 16px, 10px );
+	}
+}

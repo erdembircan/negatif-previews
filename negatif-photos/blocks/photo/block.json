@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "negatif-photos/photo",
+	"title": "Photo",
+	"category": "media",
+	"icon": "camera",
+	"description": "The photograph.",
+	"textdomain": "negatif-photos",
+	"usesContext": [ "postId" ],
+	"editorScript": "file:../../build/photo-block.js",
+	"editorStyle": "file:./editor.css",
+	"supports": {
+		"html": false,
+		"inserter": false,
+		"multiple": false,
+		"reusable": false,
+		"lock": false,
+		"renaming": false,
+		"visibility": false
+	}
+}
